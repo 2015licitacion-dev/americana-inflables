@@ -7,7 +7,7 @@ const CORREO = 'figurasam@hotmail.com';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* ---------- Dibujos (alto 100, piso en y=100) ---------- */
-const R = '#e5322d', A = '#ffc21a', Z = '#0a78c2', M = '#c00067', V = '#23a455', N = '#2a0b1e', B = '#fff';
+const R = '#e5322d', A = '#ffc21a', Z = '#0a78c2', M = '#d6337c', V = '#23a455', N = '#101c3f', B = '#fff';
 const DIB = {
  castillo: [130, `<path d="M8 100V44h22v56zM100 100V44h22v56z" fill="${R}"/><path d="M5 46 19 14l14 32zM97 46l14-32 14 32z" fill="${Z}"/><rect x="26" y="52" width="78" height="14" rx="7" fill="${A}"/><path d="M30 66h70v20H30z" fill="${Z}" opacity=".25"/><rect x="2" y="82" width="126" height="18" rx="9" fill="${A}"/><path d="M50 84V72a15 15 0 0 1 30 0v12z" fill="${M}"/>`],
  tobogan: [140, `<path d="M84 100V8a8 8 0 0 1 8-8h30a10 10 0 0 1 10 10v90z" fill="${Z}"/><path d="M96 6C74 40 48 76 8 84v16h88z" fill="${A}"/><path d="M92 14C70 48 44 78 12 88" fill="none" stroke="${R}" stroke-width="9" stroke-linecap="round"/><path d="M104 24h18M104 40h18M104 56h18M104 72h18" stroke="${B}" stroke-width="5" stroke-linecap="round"/><rect x="2" y="88" width="136" height="12" rx="6" fill="${M}"/>`],
@@ -76,7 +76,7 @@ function escena(anima) {
  for (let m = 2; m <= t[4]; m += 2) g += `<path d="M44 ${290 - m * px}H600" stroke="#fff" stroke-width="2" stroke-dasharray="3 7"/><text x="10" y="${295 - m * px}" font-size="15" font-weight="700" fill="#24506e">${m} m</text>`;
  $('#czEsc').innerHTML = `${g}<rect y="290" width="600" height="30" fill="#6cc04a"/>
  <g transform="translate(${330 - w * k / 2} ${290 - alto}) scale(${k})"><g id="czFig" class="${anima ? 'inf' : ''}">${d}</g></g>
- <g transform="translate(74 ${290 - per}) scale(${per / 100})" fill="#2a0b1e"><circle cx="20" cy="11" r="11"/><rect x="6" y="25" width="28" height="42" rx="11"/><rect x="8" y="58" width="11" height="42" rx="5"/><rect x="21" y="58" width="11" height="42" rx="5"/></g>`;
+ <g transform="translate(74 ${290 - per}) scale(${per / 100})" fill="#101c3f"><circle cx="20" cy="11" r="11"/><rect x="6" y="25" width="28" height="42" rx="11"/><rect x="8" y="58" width="11" height="42" rx="5"/><rect x="21" y="58" width="11" height="42" rx="5"/></g>`;
  const r = $('#czAlto'); r.min = t[2]; r.max = t[4]; r.value = x.h;
  $('#czM').textContent = `${x.h} metros`; $('#czQ').textContent = x.n;
 }
