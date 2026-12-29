@@ -11,7 +11,7 @@ const R = '#e5322d', A = '#ffc21a', Z = '#0a78c2', M = '#d6337c', V = '#23a455',
 const DIB = {
  castillo: [130, `<path d="M8 100V44h22v56zM100 100V44h22v56z" fill="${R}"/><path d="M5 46 19 14l14 32zM97 46l14-32 14 32z" fill="${Z}"/><rect x="26" y="52" width="78" height="14" rx="7" fill="${A}"/><path d="M30 66h70v20H30z" fill="${Z}" opacity=".25"/><rect x="2" y="82" width="126" height="18" rx="9" fill="${A}"/><path d="M50 84V72a15 15 0 0 1 30 0v12z" fill="${M}"/>`],
  tobogan: [140, `<path d="M84 100V8a8 8 0 0 1 8-8h30a10 10 0 0 1 10 10v90z" fill="${Z}"/><path d="M96 6C74 40 48 76 8 84v16h88z" fill="${A}"/><path d="M92 14C70 48 44 78 12 88" fill="none" stroke="${R}" stroke-width="9" stroke-linecap="round"/><path d="M104 24h18M104 40h18M104 56h18M104 72h18" stroke="${B}" stroke-width="5" stroke-linecap="round"/><rect x="2" y="88" width="136" height="12" rx="6" fill="${M}"/>`],
- pista: [170, `<rect x="4" y="30" width="162" height="22" rx="11" fill="${R}"/><path d="M14 50h142v36H14z" fill="#7fd0ff"/><path d="M85 50v36" stroke="${A}" stroke-width="10"/><rect x="0" y="78" width="170" height="22" rx="11" fill="${A}"/><circle cx="20" cy="20" r="16" fill="${Z}"/><circle cx="150" cy="20" r="16" fill="${V}"/><circle cx="50" cy="64" r="5" fill="${B}"/><circle cx="116" cy="68" r="6" fill="${B}"/>`],
+ pista: [170, `<rect x="4" y="30" width="162" height="22" rx="11" fill="${R}"/><path d="M14 50h142v36H14z" fill="${Z}"/><path d="M50 52v32M120 52v32" stroke="#fff" stroke-width="3" opacity=".5"/><path d="M85 50v36" stroke="${A}" stroke-width="10"/><rect x="0" y="78" width="170" height="22" rx="11" fill="${A}"/><circle cx="20" cy="20" r="16" fill="${Z}"/><circle cx="150" cy="20" r="16" fill="${V}"/>`],
  dummy: [70, `<rect x="16" y="76" width="16" height="24" rx="7" fill="${N}"/><rect x="38" y="76" width="16" height="24" rx="7" fill="${N}"/><path d="M14 46 3 62M56 46l10-18" stroke="${R}" stroke-width="11" stroke-linecap="round"/><rect x="12" y="38" width="46" height="46" rx="17" fill="${R}"/><circle cx="35" cy="22" r="21" fill="#ffd9a8"/><path d="M14 18a21 21 0 0 1 42 0z" fill="${Z}"/><circle cx="28" cy="24" r="2.8" fill="${N}"/><circle cx="42" cy="24" r="2.8" fill="${N}"/><path d="M27 31q8 7 16 0" fill="none" stroke="${N}" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="59" r="9" fill="${B}"/>`],
  llamador: [60, `<rect x="16" y="86" width="28" height="14" rx="6" fill="${N}"/><path d="M30 88C18 70 42 58 30 40" fill="none" stroke="${M}" stroke-width="17" stroke-linecap="round"/><path d="M28 48 8 32M34 46l18-22" stroke="${A}" stroke-width="7" stroke-linecap="round"/><circle cx="31" cy="20" r="15" fill="${A}"/><path d="M24 6 20 0M31 5V-1M38 6l4-6" stroke="${R}" stroke-width="3.5" stroke-linecap="round"/><circle cx="26" cy="19" r="2.4" fill="${N}"/><circle cx="36" cy="19" r="2.4" fill="${N}"/><path d="M25 26q6 5 12 0" fill="none" stroke="${N}" stroke-width="2.4" stroke-linecap="round"/>`],
  arco: [150, `<path d="M14 100V54L50 13h50l36 41v46" fill="none" stroke="${Z}" stroke-width="26" stroke-linejoin="round"/><path d="M50 13h50" stroke="${A}" stroke-width="26" stroke-linecap="round"/><path d="M56 13h38" stroke="${B}" stroke-width="6" stroke-linecap="round"/><path d="M14 66v18M136 66v18" stroke="${R}" stroke-width="12"/>`],
@@ -32,14 +32,14 @@ $$('[data-dib]').forEach(e => { e.innerHTML = svg(e.dataset.dib); });
 const TIPOS = [
  ['castillo', 'Castillo inflable', 2, 4, 8], ['tobogan', 'Tobogán inflable', 3, 6, 12], ['dummy', 'Dummy o muñeco', 2, 3, 10],
  ['llamador', 'Llamador', 2, 4, 8], ['replica', 'Réplica gigante', 2, 4, 10], ['arco', 'Arco inflable', 3, 5, 9],
- ['muro', 'Muro o valla inflable', 2, 3, 8], ['carpa', 'Carpa', 2, 4, 7], ['globo', 'Globo gigante', 2, 4, 8], ['pista', 'Pista jabonosa'],
+ ['muro', 'Muro o valla inflable', 2, 3, 8], ['carpa', 'Carpa', 2, 4, 7], ['globo', 'Globo gigante', 2, 4, 8], ['pista', 'Pista de recreo'],
  ['pelotas', 'Piscina de pelotas'], ['parque', 'Parque infantil'], ['motor', 'Motor para inflable'], ['trampolin', 'Trampolín'], ['otro', 'Otra idea']
 ];
 const T = Object.fromEntries(TIPOS.map(t => [t[0], t]));
 
 /* ---------- Lista de cotización (se recuerda entre páginas) ---------- */
 let L = [], foco = -1;
-try { L = JSON.parse(localStorage.getItem('americana-lista') || '[]').filter(x => x && T[x.t] && typeof x.n === 'string'); } catch (e) {}
+try { L = JSON.parse(localStorage.getItem('americana-lista') || '[]').filter(x => x && T[x.t] && typeof x.n === 'string' && !/jabonosa|acuático/i.test(x.n)); } catch (e) {}
 foco = L.length - 1;
 const guardar = () => { try { localStorage.setItem('americana-lista', JSON.stringify(L)); } catch (e) {} };
 const poner = (n, t) => {
@@ -140,8 +140,6 @@ nv.addEventListener('click', () => { nv.classList.remove('ab'); mb.setAttribute(
 const vid = $('#vid');
 if (vid) {
  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); vid.controls = true; }
- const s = $('.son');
- s.addEventListener('click', () => { vid.muted = !vid.muted; if (!vid.muted) { vid.currentTime = 0; vid.play(); } s.textContent = vid.muted ? 'Ver con sonido' : 'Quitar sonido'; });
 }
 $$('.flechas button').forEach(b => b.addEventListener('click', () => $('.riel').scrollBy({ left: +b.dataset.d * 330, behavior: 'smooth' })));
 }
