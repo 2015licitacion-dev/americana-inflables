@@ -1,0 +1,20 @@
+AMERICANA DE INFLABLES - PÁGINA NUEVA
+
+VER EN GITHUB PAGES
+1. En el repositorio "americana-inflables": Add file > Upload files.
+2. Arrastra TODO el contenido de esta carpeta (no la carpeta misma): index.html, assets y las demás carpetas.
+3. Commit changes. Luego Settings > Pages > Branch: main, carpeta / (root) > Save.
+4. En unos minutos queda en https://TU-USUARIO.github.io/americana-inflables/
+
+CAMBIAR EL WHATSAPP O EL CORREO
+El cotizador usa las dos primeras líneas de assets/sitio.js. Los botones y el pie de página
+tienen el número y el correo escritos en cada archivo .html.
+
+ACTIVAR "ENVIAR POR CORREO"
+Usa el servicio FormSubmit. La primera solicitud enviada desde la página hace llegar un correo de
+activación a figurasam@hotmail.com. El dueño lo abre y confirma una sola vez. Mientras tanto,
+el botón ofrece abrir el correo del visitante con el mensaje ya escrito.
+
+ANTES DE PASARLA AL DOMINIO REAL
+Quita en cada .html la línea <meta name="robots" content="noindex">.
+Está ahí para que Google no muestre esta versión de revisión.
